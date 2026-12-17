@@ -3,3 +3,4 @@
   hosts: all
   roles:
     - role: diodonfrost.scaleway_cli
+      scaleway_cli_version: "{{ lookup('env', 'scaleway_cli_version') | default('latest', true) }}"

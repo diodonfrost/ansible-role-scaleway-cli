@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.image }}
+    name: ${{ matrix.image }} scaleway-cli ${{ matrix.scaleway_cli_version }}
     runs-on: ubuntu-latest
     env:
       docker_namespace: ghcr.io/diodonfrost
@@ -29,6 +29,11 @@ jobs:
           - opensuse:16.0
           - archlinux:latest
           - alpine:latest
+        scaleway_cli_version:
+          - v2.68.0
+        include:
+          - image: ubuntu:26.04
+            scaleway_cli_version: latest
 
     steps:
       - name: Checkout repository
@@ -49,9 +54,11 @@ jobs:
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          scaleway_cli_version: ${{ matrix.scaleway_cli_version }}
 
       - name: Test Ansible role with check_mode enable
         run: molecule check
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          scaleway_cli_version: ${{ matrix.scaleway_cli_version }}
