@@ -39,8 +39,8 @@
   ansible.windows.win_get_url:
     url: "{{ scaleway_cli_pkg_url }}"
     dest: "{{ scaleway_cli_path }}\\scw.exe"
-    checksum_url: "{{ scaleway_cli_checksum_url if scaleway_cli_checksum_verify else omit }}"
-    checksum_algorithm: "{{ 'sha256' if scaleway_cli_checksum_verify else omit }}"
+    checksum_url: "{{ scaleway_cli_checksum_url if scaleway_cli_checksum_verify | bool else omit }}"
+    checksum_algorithm: "{{ 'sha256' if scaleway_cli_checksum_verify | bool else omit }}"
   when: _scaleway_cli_version_to_install not in (scaleway_cli_installed_version.stdout | default('empty'))
 
 - name: Windows | Add Scaleway CLI to PATH
