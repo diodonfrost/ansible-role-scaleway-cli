@@ -7,7 +7,7 @@ Requirements
 ------------
 
 This role requires:
-- Ansible 2.10 or higher
+- ansible-core 2.19 or higher
 - Python 3.x
 - Internet access to download Scaleway CLI from GitHub releases
 
