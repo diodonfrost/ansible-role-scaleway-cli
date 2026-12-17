@@ -9,4 +9,8 @@ _scaleway_cli_arch_map:
   arm64: 'arm64'
   64-bit: 'amd64'
 
-_scaleway_cli_default_checksum_url: "https://github.com/scaleway/scaleway-cli/releases/download/{{ _scaleway_cli_version_to_install }}/SHA256SUMS"
+_scaleway_cli_arch: "{{ _scaleway_cli_arch_map[ansible_facts['architecture']] }}"
+
+_scaleway_cli_release_url: "https://github.com/scaleway/scaleway-cli/releases/download/{{ _scaleway_cli_version_to_install }}"
+
+_scaleway_cli_default_checksum_url: "{{ _scaleway_cli_release_url }}/SHA256SUMS"
