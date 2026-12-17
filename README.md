@@ -37,7 +37,7 @@ Basic usage:
 ```yaml
 - hosts: servers
   roles:
-    - role: diodonfrost.scaleway_cli
+    - role: diodonfrost.scaleway-cli
 ```
 
 With custom version:
@@ -45,7 +45,7 @@ With custom version:
 ```yaml
 - hosts: servers
   roles:
-    - role: diodonfrost.scaleway_cli
+    - role: diodonfrost.scaleway-cli
       vars:
         scaleway_cli_version: "v2.55.0"
 ```
@@ -55,7 +55,7 @@ With custom installation path:
 ```yaml
 - hosts: servers
   roles:
-    - role: diodonfrost.scaleway_cli
+    - role: diodonfrost.scaleway-cli
       vars:
         scaleway_cli_path: "/opt/scaleway-cli/bin"
 ```
