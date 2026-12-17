@@ -12,3 +12,12 @@
         that:
           - scaleway_cli_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'scaleway_cli_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - scaleway_cli_result.rc == 0
+          - lookup('env', 'scaleway_cli_version') | regex_replace('^v', '') in scaleway_cli_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'scaleway_cli_version') != "latest"
